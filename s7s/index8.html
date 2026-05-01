@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مصطفي </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #cb3837;
+      --dark: #1a1a1a;
+      --light-bg: #f7f3ef;
+      --text: #333;
+      --muted: #777;
+      --border: #e0dbd5;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      direction: rtl;
+    }
+
+    .top-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      background: var(--red);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--dark);
+      background: transparent;
+      padding: 6px 18px;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--dark); color: #fff; }
+
+    .btn-solid {
+      border: 2px solid var(--red);
+      background: var(--red);
+      color: #fff;
+      padding: 6px 18px;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-solid:hover { background: #a82e2e; border-color: #a82e2e; }
+
+    .search-section {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      display: flex;
+      flex: 1;
+      max-width: 700px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrapper:focus-within { border-color: var(--dark); }
+
+    .search-wrapper input {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      outline: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      background: transparent;
+    }
+
+    .search-wrapper button {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-wrapper button:hover { background: #a82e2e; }
+
+    .hero {
+      background: var(--light-bg);
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+    }
+
+    .hero-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid var(--red);
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .slogan {
+      font-size: 1.2rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta .btn-red {
+      background: var(--red);
+      color: #fff;
+      border: 2px solid var(--red);
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .hero-cta .btn-red:hover { background: #a82e2e; border-color: #a82e2e; }
+
+    .hero-cta .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .hero-cta .btn-ghost:hover { background: var(--dark); color: #fff; }
+
+    .section-title-block {
+      background: #e8e0d8;
+      text-align: center;
+      padding: 1.2rem 2rem;
+    }
+
+    .section-title-block h2 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .description-block {
+      text-align: center;
+      padding: 2.5rem 2rem 1.5rem;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .description-block p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.9;
+      font-weight: 500;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card { padding: 1.5rem 1.2rem; }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .cta-bottom {
+      text-align: center;
+      padding: 2rem 2rem 3rem;
+    }
+
+    .cta-bottom a {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid var(--dark);
+      color: var(--dark);
+      padding: 14px 60px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .cta-bottom a:hover { background: var(--dark); color: #fff; }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <div class="logo">ت.ج</div>
+    <ul class="nav-links">
+      <li><a href="#">الأعمال</a></li>
+      <li><a href="#">التواصل</a></li>
+      <li><a href="#">معلومات عنا </a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline">تسجيل الدخول</button>
+      <button class="btn-solid">انضم الآن</button>
+    </div>
+  </nav>
+
+  <div class="search-section">
+    <div class="search-wrapper">
+      <input type="text" placeholder="ابحث عن الأعمال والمشاريع..." />
+      <button>بحث</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <img src="mee.jpeg" alt=" mostafa gouda " class="hero-photo" />
+    <h1>mostafa gouda </h1>
+    <p class="slogan">" صلي علي النبي"</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-red">شوف الأعمال</a>
+      <a href="#" class="btn-ghost">تواصل معايا</a>
+    </div>
+  </section>
+
+  <div class="section-title-block">
+    <h2> جيب أحسن ما عنده لشركتك</h2>
+  </div>
+
+  <div class="description-block">
+    <p>
+      مصطفي جوده بيستخدمه أكتر من مليون إنسان حوالين العالم.
+      فريقك بيتعامل معاه كل يوم. اعمل اوبن سورس وطوّر أدواتك بشكل أسرع.
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🖥️</span>
+      <h3>بدون تعقيد</h3>
+      <p>ابدأ شغلك على طول بدون أي إعداد أو تهيئة معقدة.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">👥</span>
+      <h3>إدارة الفريق</h3>
+      <p>تحكم في مين بيشوف إيه من خلال أدوات إدارة الفريق.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">⚡</span>
+      <h3>مميزات معروفة</h3>
+      <p>نفس المميزات اللي بيحبها فريقك بس أقوى وأسرع.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔍</span>
+      <h3>مراجعة الأعمال</h3>
+      <p>استمتع بمراجعة آمنة وسهلة لكل الأعمال والمشاريع.</p>
+    </div>
+  </div>
+
+  <div class="cta-bottom">
+    <a href="#">تواصل مع مصطفي</a>
+  </div>
+
+</body>
+</html>
